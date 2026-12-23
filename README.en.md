@@ -52,7 +52,7 @@ These results were obtained on fresh local installations using the four archives
 | 7.11.0+261116 | 8.3.28 | MySQL 8.4.13 | 48 → 49 | Passed |
 | 7.11.0+261116 | 8.3.28 | PostgreSQL 17.11 | 48 → 49 | Passed |
 
-The release also includes a repeat qualification on archives downloaded from GitHub Release. It records the actual PHP and database versions and all four ZIP checksums. [Version 0.1.0 qualification report](https://github.com/lukasz5/limecontrol-plugin-json-questions/releases/download/v0.1.0/qualification.json)
+The release also includes a repeat qualification on archives downloaded from GitHub Release. It records the actual PHP and database versions and all four ZIP checksums. [Version 0.1.1 qualification report](https://github.com/lukasz5/limecontrol-plugin-json-questions/releases/download/v0.1.1/qualification.json)
 
 ```sh
 composer install
@@ -61,7 +61,7 @@ npx playwright install chromium
 php tests/model.php
 node tests/respondent.browser.cjs
 node tests/respondent.parity.cjs
-python3 scripts/package.py --tag v0.1.0
+python3 scripts/package.py --tag v0.1.1
 python3 scripts/package.py --verify
 python3 scripts/analyse.py /path/to/limesurvey/source
 ```

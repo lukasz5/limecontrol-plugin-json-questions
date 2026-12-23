@@ -24,8 +24,10 @@ class LimeControlJsonQuestions extends PluginBase
     {
         $attributes = [];
         foreach ([LimeControlJsonContext::DEF, LimeControlJsonContext::HISTORY, LimeControlJsonContext::DETACHED] as $key) {
+            // LimeSurvey renders every attribute in its question editor, also hidden ones, and has no view for "none" (HTTP 500).
+            // A button group without options is a valid type that renders no input, so saving a question leaves the data alone.
             $attributes[$key] = ['types'=>'U', 'category'=>'LimeControl JSON', 'sortorder'=>10,
-                'inputtype'=>'none', 'default'=>'', 'i18n'=>false, 'expression'=>0, 'xssfilter'=>false,
+                'inputtype'=>'buttongroup', 'options'=>[], 'hidden'=>true, 'default'=>'', 'i18n'=>false, 'expression'=>0, 'xssfilter'=>false,
                 'caption'=>$key, 'help'=>'LimeControl JSON'];
         }
         $this->getEvent()->append('questionAttributes', $attributes);

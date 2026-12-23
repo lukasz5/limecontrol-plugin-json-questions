@@ -11,7 +11,7 @@
         <authorUrl>https://limecontrol.eu</authorUrl>
         <copyright>Copyright 2026 LimeControl</copyright>
         <license>GNU General Public License version 2 or later</license>
-        <version>0.1.0</version>
+        <version>0.1.1</version>
         <apiVersion>1</apiVersion>
         <description>Collect values in configurable columns for each previously selected item. Requires the LimeControlJsonQuestions plugin.</description>
         <questionType>U</questionType>
