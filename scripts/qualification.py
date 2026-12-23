@@ -24,7 +24,7 @@ for path in sorted(args.reports.glob('qualification-*/qualification.json')):
     wanted.remove((ls, engine, php))
     if report.get('added_columns_40x40') != 1 or report.get('verified_csv_cells') != 1600:
         raise ValueError(f'Incomplete database and export checks for {ls}/{engine}')
-    required_steps = ('native_zip_install', 'native_zip_update', 'native_survey_acls', 'detach_restore_purge', 'same_page_dependencies', 'native_deactivation_blocked_then_permitted')
+    required_steps = ('native_zip_install', 'native_zip_update', 'native_question_editor', 'native_survey_acls', 'detach_restore_purge', 'same_page_dependencies', 'native_deactivation_blocked_then_permitted')
     for step in required_steps:
         if report.get(step) is not True:
             raise ValueError(f'Missing acceptance step {step} for {ls}/{engine}')

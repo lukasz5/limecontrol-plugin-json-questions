@@ -5,7 +5,7 @@
         <type>plugin</type>
         <creationDate>2026-11-20</creationDate>
         <author>LimeControl contributors</author>
-        <version>0.1.0</version>
+        <version>0.1.1</version>
         <description>Dependent questions, dynamic matrices and structured answers for LimeSurvey.</description>
         <license>GPL-2.0-or-later</license>
     </metadata>

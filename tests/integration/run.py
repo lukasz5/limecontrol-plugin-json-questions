@@ -133,16 +133,38 @@ def native_deactivation(base, key, sample, tree, env, cmd, report):
     report["reactivation_preserved_responses"] = before["responses"]
 
 
+def question_editor(base, env, key, sid, configured):
+    """LimeSurvey's own editor must open and save type U questions without touching the plugin data."""
+    questions = {q["title"]: int(q["qid"]) for q in rpc(base, "list_questions", [key, sid]) if q["title"] in ("WORK", "TIME", "REASON")}
+    def snapshot():
+        return {code: rpc(base, "get_question_properties", [key, qid, ["attributes", "question_theme_name"]]) for code, qid in questions.items()}
+    before = snapshot()
+    if len(before) != 3 or any(bool(p["attributes"].get("lcjq_definition")) != configured for p in before.values()):
+        raise AssertionError(f"Unexpected plugin data before editing: {before}")
+    subprocess.run(["node", str(HERE / "question-editor.cjs"), base, *map(str, questions.values())], cwd=ROOT, env=env, check=True)
+    after = snapshot()
+    for code, old in before.items():
+        new = after[code]
+        # LimeSurvey itself fills in defaults of its own attributes that were never set.
+        changed = [name for name in {**old["attributes"], **new["attributes"]} if new["attributes"].get(name) != old["attributes"].get(name)
+                   and (old["attributes"].get(name) is not None or name.startswith("lcjq_"))]
+        if changed or new["question_theme_name"] != old["question_theme_name"]:
+            raise AssertionError(f"The question editor changed {code}: {changed or 'question theme'}")
+
+
 def qualify(base,tree,env,cmd,work,report):
     key = rpc(base,"get_session_key",["lcqadmin","LCQtest-Story-4321"])
     if not isinstance(key,str):
         raise RuntimeError(f"Local administrator session failed: {key}")
     sample = import_survey(base,key,ROOT/"examples/fieldwork.lss")
+    question_editor(base, env, key, sample, True)
     activate(base,key,sample)
     report["import_activation"] = sample
     skeleton = work / "author-skeleton.lss"
     write_author_skeleton(skeleton)
     author_sid = import_survey(base, key, skeleton)
+    question_editor(base, env, key, author_sid, False)
+    report["native_question_editor"] = True
     subprocess.run(["node", str(HERE / "author.cjs"), base, str(author_sid), str(work)], env=env, check=True)
     report["author"] = json.loads((work / "author-report.json").read_text())
     for filename,empty in [("control",True),("stress",False)]:
