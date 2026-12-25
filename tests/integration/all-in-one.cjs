@@ -22,7 +22,7 @@ async function run(base) {
         assert.ok(lss.includes('<format>A</format>'));
         const sid=await rpc('import_survey',[key,Buffer.from(lss).toString('base64'),'lss']);
         assert.equal((await rpc('activate_survey',[key,sid])).status,'OK');
-        const p=await browser.newPage();p.setDefaultTimeout(6000);
+        const p=await browser.newPage({locale:'en-US'});p.setDefaultTimeout(6000);
         await p.goto(base+'/index.php/'+sid+'?lang=en&newtest=Y');
         const blocks=p.locator('.lcjq-block');
         assert.equal(await blocks.count(),3);

@@ -10,7 +10,7 @@ parser.add_argument('reports', type=Path)
 parser.add_argument('assets', type=Path)
 parser.add_argument('output', type=Path)
 args = parser.parse_args()
-wanted = {(ls, engine, '8.3') for ls in ('6.15.12', '6.17.19', '7.11.0') for engine in ('mysql', 'postgres')}
+wanted = {(ls, engine, '8.3') for ls in ('6.15.12', '6.17.19', '7.11.0', '7.16.0') for engine in ('mysql', 'postgres')}
 wanted.update({("6.15.12", "mysql", "8.1.29"), ("7.11.0", "postgres", "8.2.27")})
 rows = []
 digests = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in args.assets.glob('*.zip')}

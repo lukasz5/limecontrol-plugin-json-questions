@@ -13,6 +13,7 @@ VERSIONS = {
     "6.15.12": ("https://codeload.github.com/LimeSurvey/LimeSurvey/tar.gz/refs/tags/6.15.12+250916", "809818bb64269691e209870c6e89feef35ef4ee9871fa9f70f4610d20a18a174"),
     "6.17.19": ("https://codeload.github.com/LimeSurvey/LimeSurvey/tar.gz/a4a39361bd5ca1afefb85b4726d9d179ae4bad7c", "2f33d1d3f7a2ca2a0910ae7abd017838850949d7f0606c89ee885adfa6797c31"),
     "7.11.0": ("https://download.limesurvey.org/latest-master/limesurvey7.11.0+261116.zip", "cf2df8f0269bfdf9aab10ee4da83b7e259ca3dc854da89ba570669f3c0d9985f"),
+    "7.16.0": ("https://download.limesurvey.org/latest-master/limesurvey7.16.0+261221.zip", "7f256fcc37f35a406688257d2ac6a370f94c4494a00706f54a504efcfea1f261"),
 }
 HERE = Path(__file__).resolve().parent
 

@@ -23,7 +23,7 @@ async function clickCheck(locator) {
     else await locator.check({force:true});
 }
 async function login(browser) {
-    const p = await browser.newPage({acceptDownloads:true});
+    const p = await browser.newPage({acceptDownloads:true,locale:'en-US'});
     await p.goto(base+'/index.php/admin');
     await p.locator('#user').fill('lcqadmin');
     await p.locator('#password').fill('LCQtest-Story-4321');
@@ -41,7 +41,7 @@ async function resumeFromFreshBrowser(browser, current, id, lang) {
     await current.locator('#savepass2').fill(pass);
     await current.locator('button[type=submit]').filter({visible:true}).last().click();
     await current.locator('#savename').waitFor({state:'detached'});
-    const fresh=await browser.newPage();
+    const fresh=await browser.newPage({locale:'en-US'});
     await fresh.goto(baseUrl(id,lang));
     await fresh.locator('[name=loadall]').first().evaluate(node=>node.click());
     await fresh.locator('#loadname').fill(name);
@@ -151,7 +151,7 @@ async function getCsv(admin, survey, type) {
         const dictionary = await getCsv(admin,sid,'dictionary');
         assert.match(dictionary,/HOURS/);
         checks.codebook = true;
-        page = await browser.newPage();page.setDefaultTimeout(16000);
+        page = await browser.newPage({locale:'en-US'});page.setDefaultTimeout(16000);
         await page.goto(baseUrl(stress,'en'));
         const boxes = page.locator('input[type=checkbox]');
         assert.equal(await boxes.count(),40);

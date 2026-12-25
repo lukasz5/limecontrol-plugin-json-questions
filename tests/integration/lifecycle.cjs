@@ -10,7 +10,7 @@ async function run(base) {
     const origin = new URL(base);
     if (!['127.0.0.1','localhost'].includes(origin.hostname)) throw Error('A disposable loopback installation is required.');
     const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
-    const page = await browser.newPage();
+    const page = await browser.newPage({locale:'en-US'});
     const rpcSession=await request.newContext();
     let key;
     async function rpc(method, params) {
@@ -103,7 +103,7 @@ async function run(base) {
         assert.equal(await nativeCsv(),nativeBefore,'Purging metadata must preserve the native response byte-for-byte');
         assert.equal((await csv()).trim().split('\n').length,1);
         // A new respondent now sees native text fields. The previous custom equation still evaluates.
-        const respondent=await browser.newPage();
+        const respondent=await browser.newPage({locale:'en-US'});
         await respondent.goto(base+'/index.php/'+sid+'?lang=en&newtest=Y');
         await respondent.locator('[name=move][value=movenext]:visible').first().click();
         for(const code of ['WORK','TIME','REASON']) {
