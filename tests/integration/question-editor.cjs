@@ -11,7 +11,7 @@ async function main() {
         throw new Error('Questions of an isolated loopback installation are required');
     }
     const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-    const page = await browser.newPage();
+    const page = await browser.newPage({locale:'en-US'});
     try {
         await login(page, base);
         for (const question of questions) {

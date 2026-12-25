@@ -84,7 +84,7 @@ async function run() {
     const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
     let page;
     try {
-        page=await browser.newPage();page.setDefaultTimeout(14000);
+        page=await browser.newPage({locale:'en-US'});page.setDefaultTimeout(14000);
         await login(page,base);
         await page.goto(surveySettings);
         await page.locator('#ls-tools-button').click();
@@ -93,7 +93,7 @@ async function run() {
         const checks = { sid:Number(sid), revisions:{} };
         for (const code of ['WORK','TIME','REASON']) checks.revisions[code]=await configure(page,code);
         checks.preview = true;
-        const remote = await browser.newContext();
+        const remote = await browser.newContext({locale:'en-US'});
         const key = await api(remote,'get_session_key',['lcqadmin','LCQtest-Story-4321']);
         assert.equal((await api(remote,'activate_survey',[key,Number(sid)])).status,'OK');
         await api(remote,'release_session_key',[key]);

@@ -9,7 +9,7 @@ async function run(base, grantedSid, otherSid) {
     const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
     try {
         for (const role of ['author','analyst','reader','exporter','guest']) {
-            const p=await browser.newPage();
+            const p=await browser.newPage({locale:'en-US'});
             if(role !== 'guest') {
                 await p.goto(base+'/index.php/admin');
                 await p.locator('#user').fill('lcq_'+role+'_'+process.env.LCJQ_ROLE_RUN);

@@ -19,7 +19,7 @@ async function run() {
     const [base,dist,mode='install']=process.argv.slice(2);
     if (!['localhost','127.0.0.1'].includes(new URL(base).hostname)) throw Error('Loopback required');
     const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
-    const p=await browser.newPage();
+    const p=await browser.newPage({locale:'en-US'});
     try {
         await login(p,base);
         const manager=base+'/index.php/admin/pluginmanager/sa';

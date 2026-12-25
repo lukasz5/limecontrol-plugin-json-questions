@@ -8,7 +8,7 @@ async function main(){
     if(new URL(base).hostname!=='127.0.0.1' || !['deactivate','activate','detach'].includes(mode)) throw Error('Local QA only');
     const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
     try{
-        const p=await browser.newPage();
+        const p=await browser.newPage({locale:'en-US'});
         await login(p,base);
         if(mode==='detach'){
             assert.match(sid,/^[1-9]\d*$/);
